@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Python syntax check
+        run: python3 -m py_compile app.py
+
+      - name: Build Docker image
+        run: docker build -t devops-webapp .
+
+      - name: Run container
+        run: docker run -d -p 8000:8000 --name webapp devops-webapp
+
+      - name: Health check test
+        run: |
+          sleep 3
+          curl --fail http://localhost:8000/health
+
+      - name: Show container logs
+        if: always()
+        run: docker logs webapp
