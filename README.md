@@ -1,5 +1,7 @@
 # DevOps Python Web App
 
+![CI](https://github.com/NimraSaeed540/devops-python-webapp/actions/workflows/ci.yml/badge.svg)
+
 A simple Python web application containerized with Docker, version-controlled with Git, and (next) tested automatically with a CI pipeline.
 
 ## What it does
