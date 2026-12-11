@@ -15,6 +15,7 @@ python3 app.py
 
 ## Run with Docker
 ```bash
+docker run -d -p 8000:8000 nimrasaeed/devops-webapp:v1
 docker build -t devops-webapp .
 docker run -d -p 8000:8000 --name webapp devops-webapp
 ```
